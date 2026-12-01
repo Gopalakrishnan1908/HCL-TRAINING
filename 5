@@ -1,0 +1,21 @@
+def next_greater(arr):
+    n = len(arr)
+    result = [-1] * n
+    stack = []
+
+    for i in range(2 * n):
+        index = i % n
+
+        while stack and arr[stack[-1]] < arr[index]:
+            old = stack.pop()
+            result[old] = arr[index]
+
+        if i < n:
+            stack.append(index)
+
+    return result
+
+
+arr = [1, 2, 1]
+
+print(next_greater(arr))
