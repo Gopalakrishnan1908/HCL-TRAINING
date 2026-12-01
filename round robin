@@ -1,0 +1,30 @@
+from collections import deque
+
+def round_robin(processes, quantum):
+    q = deque(processes)
+    time = 0
+
+    while q:
+        name, remaining = q.popleft()
+
+        if remaining > quantum:
+            time += quantum
+            remaining -= quantum
+
+            print(name, "executed for", quantum)
+
+            q.append((name, remaining))
+
+        else:
+            time += remaining
+
+            print(name, "completed at", time)
+
+
+processes = [
+    ("P1", 5),
+    ("P2", 3),
+    ("P3", 1)
+]
+
+round_robin(processes, 2)
